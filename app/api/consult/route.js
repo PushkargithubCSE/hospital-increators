@@ -1,15 +1,20 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(req) {
   const data = await req.json();
   if (!data.email) return Response.json({ error: "Email is required" }, { status: 400 });
 
+  if (!process.env.RESEND_API_KEY) {
+    console.error("RESEND_API_KEY is not set in the environment.");
+    return Response.json({ error: "Email service is not configured" }, { status: 500 });
+  }
+
+  const resend = new Resend(process.env.RESEND_API_KEY);
+
   try {
     await resend.emails.send({
       from: "Hospital Increators <onboarding@resend.dev>",
-      to: "thehospitalincreators@gmail.com", // change to the inbox you want these to land in
+      to: "info@hospitalincreators.com",
       replyTo: data.email,
       subject: `New consultation request from ${data.name || "website visitor"}`,
       html: `
