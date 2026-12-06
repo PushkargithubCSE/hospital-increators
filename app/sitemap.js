@@ -1,6 +1,6 @@
 import { PROJECTS } from "./projects-data"; // not used in sitemap, just shown for reference if needed later
 
-const BASE_URL = "https://www.hospitalincreators.com"; // change to your real live domain
+const BASE_URL = "https://www.thehospitalincreators.com"; // change to your real live domain
 
 const SERVICE_SLUGS = [
   "business-case-planning",
