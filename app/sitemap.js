@@ -1,5 +1,3 @@
-import { PROJECTS } from "./projects-data"; // not used in sitemap, just shown for reference if needed later
-
 const BASE_URL = "https://www.thehospitalincreators.com"; // change to your real live domain
 
 const SERVICE_SLUGS = [
@@ -13,7 +11,7 @@ const SERVICE_SLUGS = [
   "hospital-relaunch-strategic-transformation",
   "nabh-accreditation-quality-excellence",
   "hospital-process-reengineering",
-  ,];
+];
 
 const ABOUT_SLUGS = [
   "company-profile",
@@ -27,22 +25,16 @@ const ABOUT_SLUGS = [
 
 export default function sitemap() {
   const staticPages = [
-    { url: `${BASE_URL}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-    { url: `${BASE_URL}/privacy-policy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE_URL}/` },
+    { url: `${BASE_URL}/privacy-policy` },
   ];
 
   const aboutPages = ABOUT_SLUGS.map((slug) => ({
     url: `${BASE_URL}/about/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: 0.6,
   }));
 
   const servicePages = SERVICE_SLUGS.map((slug) => ({
     url: `${BASE_URL}/services/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: 0.7,
   }));
 
   return [...staticPages, ...aboutPages, ...servicePages];
