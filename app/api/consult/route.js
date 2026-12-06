@@ -9,7 +9,7 @@ export async function POST(req) {
   try {
     await resend.emails.send({
       from: "Hospital Increators <onboarding@resend.dev>",
-      to: "pushkarchandra2005@gmail.com", // change to the inbox you want these to land in
+      to: "thehospitalincreators@gmail.com", // change to the inbox you want these to land in
       replyTo: data.email,
       subject: `New consultation request from ${data.name || "website visitor"}`,
       html: `
