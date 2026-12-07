@@ -14,7 +14,7 @@ export async function POST(req) {
   try {
     await resend.emails.send({
       from: "Hospital Increators <onboarding@resend.dev>",
-      to: "info@hospitalincreators.com",
+      to: "thehospitalincreators@gmail.com",
       replyTo: data.email,
       subject: `New consultation request from ${data.name || "website visitor"}`,
       html: `
